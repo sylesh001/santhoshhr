@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santhosh & HR Service — Elite Human Resource Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --ink: #0A0A0A;
+    --ink2: #111111;
+    --ink3: #1A1A1A;
+    --smoke: #F5F0E8;
+    --smoke2: #EDE8DC;
+    --text-body: #9A9080;
+    --text-muted: #5A5040;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--smoke);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.25s ease;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 400; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-body);
+    text-decoration: none; transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 11px; font-weight: 400; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--ink);
+    background: var(--gold); border: none;
+    padding: 12px 28px; cursor: none;
+    transition: all 0.3s ease;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(135deg, #0A0A0A 0%, #111108 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 9vw, 130px);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -2px; color: var(--white);
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-h1 em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--text-body); max-width: 520px;
+    margin-bottom: 50px;
+    opacity: 0; animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .btn-primary {
+    font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--ink);
+    background: var(--gold); border: none;
+    padding: 18px 40px; cursor: none; display: inline-block;
+    text-decoration: none; transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%); transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    font-size: 11px; font-weight: 400; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--smoke);
+    background: transparent; border: 1px solid rgba(255,255,255,0.15);
+    padding: 18px 40px; cursor: none; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 60px; z-index: 2;
+    display: flex; gap: 60px;
+    opacity: 0; animation: fadeUp 0.9s ease 1s forwards;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 6px;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 16px 0; overflow: hidden;
+    position: relative; z-index: 3;
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 3px;
+    color: var(--ink); display: flex; align-items: center; gap: 60px;
+  }
+  .marquee-item::after { content: '◆'; font-size: 10px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ABOUT */
+  .section { padding: 140px 60px; position: relative; }
+  .section-label {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 60px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 4/5; overflow: hidden;
+  }
+  .about-visual-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1A1A0F 0%, #2A2010 100%);
+    position: relative; overflow: hidden;
+  }
+  .about-visual-inner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(circle at 30% 70%, rgba(201,168,76,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.15) 0%, transparent 40%);
+  }
+  .about-visual-text {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; font-weight: 300; color: rgba(201,168,76,0.08);
+    letter-spacing: -5px; line-height: 1;
+    text-align: center;
+  }
+  .about-border {
+    position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+    border: 1px solid rgba(201,168,76,0.2);
+    z-index: -1;
+  }
+  .about-badge {
+    position: absolute; bottom: 40px; right: -30px;
+    background: var(--gold); padding: 24px 32px;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--ink); line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--ink); opacity: 0.7;
+  }
+  .about-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 300; line-height: 1.15; color: var(--white);
+    margin-bottom: 30px; letter-spacing: -1px;
+  }
+  .about-h2 em { font-style: italic; color: var(--gold); }
+  .about-body {
+    font-size: 15px; font-weight: 300; line-height: 1.9;
+    color: var(--text-body); margin-bottom: 50px;
+  }
+  .progress-bar-wrap { margin-bottom: 24px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 10px;
+  }
+  .progress-track {
+    height: 2px; background: rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--gold);
+    width: 0; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* SERVICES */
+  .services-section { background: var(--ink2); padding: 140px 60px; }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .services-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 300; line-height: 1; color: var(--white);
+    letter-spacing: -2px;
+  }
+  .services-h2 em { font-style: italic; color: var(--gold); display: block; }
+  .services-sub {
+    font-size: 14px; font-weight: 300; color: var(--text-body);
+    max-width: 280px; text-align: right; line-height: 1.8;
+  }
+  .services-tabs {
+    display: flex; gap: 0; margin-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .tab-btn {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); background: none; border: none;
+    padding: 16px 32px; cursor: none;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.3s ease;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover { color: var(--smoke); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    background: var(--ink3); padding: 50px 40px;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative; overflow: hidden;
+    transition: all 0.4s ease; cursor: none;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: #161610; transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px; margin-bottom: 32px;
+    position: relative;
+  }
+  .service-icon-svg { width: 100%; height: 100%; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .service-num {
+    position: absolute; top: 40px; right: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px; color: rgba(201,168,76,0.04);
+    line-height: 1;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400; color: var(--white);
+    margin-bottom: 16px; letter-spacing: -0.5px;
+  }
+  .service-desc {
+    font-size: 13px; font-weight: 300; line-height: 1.8;
+    color: var(--text-body);
+  }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; margin-top: 32px;
+    transition: gap 0.3s ease;
+  }
+  .service-link:hover { gap: 16px; }
+  .service-link::after { content: '→'; }
+
+  /* PARTNERS / TECH */
+  .partners-section { padding: 140px 60px; }
+  .partners-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 300; color: var(--white);
+    text-align: center; letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .partners-h2 em { font-style: italic; color: var(--gold); }
+  .partners-sub {
+    text-align: center; color: var(--text-body); font-size: 15px;
+    font-weight: 300; max-width: 600px; margin: 0 auto 80px; line-height: 1.8;
+  }
+  .partners-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .partner-card {
+    background: var(--ink2); padding: 60px 50px;
+    display: flex; flex-direction: column;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.4s ease; cursor: none;
+  }
+  .partner-card:hover { background: var(--ink3); border-color: rgba(201,168,76,0.15); }
+  .partner-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px; letter-spacing: 4px; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .partner-badge {
+    display: inline-block;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,168,76,0.3);
+    padding: 5px 12px; margin-bottom: 24px; width: fit-content;
+  }
+  .partner-desc {
+    font-size: 13px; font-weight: 300; line-height: 1.9;
+    color: var(--text-body); flex: 1;
+  }
+
+  /* BENEFITS */
+  .benefits-section { background: var(--ink2); padding: 140px 60px; }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 60px;
+    margin-top: 80px;
+  }
+  .benefit-item { position: relative; }
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 300; color: rgba(201,168,76,0.07);
+    line-height: 1; position: absolute; top: -20px; left: -10px;
+  }
+  .benefit-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--white);
+    margin-bottom: 16px; position: relative;
+  }
+  .benefit-desc {
+    font-size: 13px; font-weight: 300; line-height: 1.9;
+    color: var(--text-body);
+  }
+  .benefit-line {
+    width: 30px; height: 2px; background: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  /* CONTACT FORM */
+  .contact-section { padding: 140px 60px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+  .contact-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 300; line-height: 1; color: var(--white);
+    letter-spacing: -2px; margin-bottom: 30px;
+  }
+  .contact-h2 em { font-style: italic; color: var(--gold); display: block; }
+  .contact-body {
+    font-size: 14px; font-weight: 300; line-height: 1.9;
+    color: var(--text-body); margin-bottom: 50px;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 30px; }
+  .contact-info-item { display: flex; flex-direction: column; gap: 6px; }
+  .contact-info-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .contact-info-val {
+    font-size: 14px; font-weight: 300; color: var(--smoke);
+  }
+  .form { display: flex; flex-direction: column; gap: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: flex; flex-direction: column; gap: 10px; }
+  .field label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .field input, .field textarea, .field select {
+    background: var(--ink2); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--smoke); padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300;
+    transition: border-color 0.3s; outline: none; width: 100%;
+    cursor: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--gold);
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field select option { background: var(--ink2); }
+  .form-submit {
+    font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--ink);
+    background: var(--gold); border: none;
+    padding: 20px 50px; cursor: none;
+    transition: all 0.3s ease; align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 80px 60px 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand { }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 4px; color: var(--white); margin-bottom: 20px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 13px; font-weight: 300; color: var(--text-muted);
+    line-height: 1.8; max-width: 260px; margin-bottom: 30px;
+  }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social {
+    width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); text-decoration: none; font-size: 12px;
+    transition: all 0.3s;
+  }
+  .footer-social:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a {
+    font-size: 13px; font-weight: 300; color: var(--text-body);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--smoke); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 30px; display: flex;
+    justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
+  }
+  .footer-legal { display: flex; gap: 30px; }
+  .footer-legal a {
+    font-size: 11px; color: var(--text-muted); text-decoration: none;
+    letter-spacing: 1px; transition: color 0.3s;
+  }
+  .footer-legal a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* FLOATING ORB */
+  .hero-orb {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: min(45vw, 650px); aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.02) 60%, transparent 80%);
+    animation: pulse 6s ease-in-out infinite;
+    z-index: 1;
+  }
+  .hero-orb::before {
+    content: '';
+    position: absolute; inset: 15%;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    animation: rotate 20s linear infinite;
+  }
+  .hero-orb::after {
+    content: '';
+    position: absolute; inset: 30%;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.06);
+    animation: rotate 30s linear infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-52%) scale(1.03); }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* SERVICE TABS PANE */
+  .tab-pane { display: none; }
+  .tab-pane.active { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px; }
+    .hero-stats { position: static; flex-direction: row; gap: 30px; margin-top: 50px; }
+    .hero-stats .stat { text-align: left; }
+    .section, .services-section, .partners-section, .benefits-section, .contact-section { padding: 80px 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+    .services-grid, .tab-pane.active { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .partners-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">SANTHOSH <span>& HR</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Consultation</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Elite HR Solutions Since 1999</div>
+    <h1 class="hero-h1">
+      Human Capital
+      <em>Reimagined.</em>
+    </h1>
+    <p class="hero-sub">Where world-class HR expertise meets precision technology. We manage compliance, payroll, and talent — so you can lead with clarity.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary"><span>Begin Consultation</span></a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">25<span>+</span></div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Compliance Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Payroll Outsourcing</span>
+    <span class="marquee-item">Statutory Compliance</span>
+    <span class="marquee-item">Talent Acquisition</span>
+    <span class="marquee-item">PEO / EOR Services</span>
+    <span class="marquee-item">Bookkeeping & Accounts</span>
+    <span class="marquee-item">Labour Code 2025</span>
+    <span class="marquee-item">Global HR Solutions</span>
+    <span class="marquee-item">Tax Filing Services</span>
+    <span class="marquee-item">Payroll Outsourcing</span>
+    <span class="marquee-item">Statutory Compliance</span>
+    <span class="marquee-item">Talent Acquisition</span>
+    <span class="marquee-item">PEO / EOR Services</span>
+    <span class="marquee-item">Bookkeeping & Accounts</span>
+    <span class="marquee-item">Labour Code 2025</span>
+    <span class="marquee-item">Global HR Solutions</span>
+    <span class="marquee-item">Tax Filing Services</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">
+        <div class="about-visual-text">HR</div>
+      </div>
+      <div class="about-border"></div>
+      <div class="about-badge">
+        <div class="about-badge-num">25+</div>
+        <div class="about-badge-text">Years of Expertise</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label reveal">Who We Are</div>
+      <h2 class="about-h2 reveal reveal-delay-1">Your Backbone for <em>Seamless Operations</em></h2>
+      <p class="about-body reveal reveal-delay-2">Companies outsource HR functions to expert providers who bring deep industry knowledge, dedicated talent pools, and meaningful cost savings over maintaining in-house departments. With 25+ years of expertise, we deliver customized HR solutions that streamline operations, guarantee compliance, and elevate business efficiency across every tier of your organization.</p>
+      <div class="reveal reveal-delay-2">
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Professional HR Management</span><span class="pct-val" data-pct="98">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" data-target="98"></div></div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Compliant Payroll Management</span><span class="pct-val" data-pct="100">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" data-target="100"></div></div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Client Satisfaction Rate</span><span class="pct-val" data-pct="96">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" data-target="96"></div></div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:40px; display:inline-block;"><span>Free Consultation →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label reveal">What We Offer</div>
+      <h2 class="services-h2 reveal reveal-delay-1">Comprehensive<em>Solutions.</em></h2>
+    </div>
+    <p class="services-sub reveal reveal-delay-2">End-to-end HR and financial services designed for modern enterprises seeking operational excellence.</p>
+  </div>
+  <div class="services-tabs reveal">
+    <button class="tab-btn active" data-tab="hr">Human Resource</button>
+    <button class="tab-btn" data-tab="bookkeeping">Bookkeeping</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-hr">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16"/></svg>
+      </div>
+      <h3 class="service-title">Global Payroll Outsourcing</h3>
+      <p class="service-desc">Streamline payroll complexities and maintain full compliance with our dependable, technology-driven payroll management services.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="2"/><path d="M16 24h16M16 16h16M16 32h8"/></svg>
+      </div>
+      <h3 class="service-title">Compliance & Labour Codes</h3>
+      <p class="service-desc">End-to-end statutory compliance, including Labour Codes 2025, filings and expert support to keep your business protected in India.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><circle cx="18" cy="16" r="6"/><circle cx="30" cy="16" r="6"/><path d="M6 40c0-6.627 5.373-12 12-12M24 40c0-6.627 5.373-12 12-12"/></svg>
+      </div>
+      <h3 class="service-title">Global Talent Acquisition</h3>
+      <p class="service-desc">Identify top talent and develop a high-performing team with expert recruitment solutions spanning global markets.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M16 24h4l4-8 4 12 4-8 2 4h4"/></svg>
+      </div>
+      <h3 class="service-title">Global PEO / EOR</h3>
+      <p class="service-desc">Expand your global presence effortlessly, utilising our seamless international employment and employer-of-record solutions.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><path d="M8 40V20l16-12 16 12v20"/><rect x="18" y="28" width="12" height="12"/></svg>
+      </div>
+      <h3 class="service-title">Statutory Compliance</h3>
+      <p class="service-desc">Comprehensive statutory filing and compliance management keeping your organisation safe from regulatory risk at all times.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><rect x="6" y="6" width="16" height="16" rx="1"/><rect x="26" y="6" width="16" height="16" rx="1"/><rect x="6" y="26" width="16" height="16" rx="1"/><rect x="26" y="26" width="16" height="16" rx="1"/></svg>
+      </div>
+      <h3 class="service-title">HR Technology Integration</h3>
+      <p class="service-desc">Seamless implementation of HRMS platforms tailored to your workflow — from onboarding to real-time analytics and reporting.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-bookkeeping">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="2"/><path d="M16 20h16M16 28h10"/><circle cx="34" cy="28" r="3"/></svg>
+      </div>
+      <h3 class="service-title">Accounts Outsourcing</h3>
+      <p class="service-desc">Concentrate on your core business while we handle your accounting needs with precision, efficiency, and zero errors.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><path d="M24 8v8M8 24h8m24 0h-8M24 40v-8"/><circle cx="24" cy="24" r="10"/></svg>
+      </div>
+      <h3 class="service-title">Registration Services</h3>
+      <p class="service-desc">Begin your business journey with confidence through our seamless company registration and incorporation services.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><path d="M12 36l8-8 6 6 10-12"/><rect x="6" y="6" width="36" height="36" rx="2"/></svg>
+      </div>
+      <h3 class="service-title">Tax Filing Services</h3>
+      <p class="service-desc">Manage indirect tax complexities and maintain full compliance with our expert GST, TDS and income tax filing services.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">
+        <svg class="service-icon-svg" viewBox="0 0 48 48"><path d="M24 8l4 8 8 1.5-6 5.5 1.5 9L24 28l-7.5 4 1.5-9-6-5.5 8-1.5z"/></svg>
+      </div>
+      <h3 class="service-title">Audit Support Services</h3>
+      <p class="service-desc">Simplify your audit process and ensure financial transparency with our comprehensive, reliable audit support framework.</p>
+      <a href="#contact" class="service-link">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY PARTNERS -->
+<section class="partners-section" id="technology">
+  <div class="section-label reveal" style="justify-content:center">Technology Partners</div>
+  <h2 class="partners-h2 reveal reveal-delay-1">Powered by <em>Industry Leaders</em></h2>
+  <p class="partners-sub reveal reveal-delay-2">As certified implementation partners for the world's leading HR and finance platforms, we bring enterprise-grade technology to your operations.</p>
+  <div class="partners-grid">
+    <div class="partner-card reveal">
+      <div class="partner-name">KEKA</div>
+      <div class="partner-badge">Certified Implementation Partner</div>
+      <p class="partner-desc">Experience a new era of HR management with Keka's powerful HRMS. Designed to automate and simplify HR workflows — from seamless onboarding to real-time payroll management. We customize this advanced platform to your specific needs, boosting productivity and driving employee engagement.</p>
+    </div>
+    <div class="partner-card reveal reveal-delay-1">
+      <div class="partner-name">ZOHO</div>
+      <div class="partner-badge">Authorised Partner</div>
+      <p class="partner-desc">Harness the full potential of Zoho's suite of cloud-based applications. Our certified team provides seamless integration of Zoho People, Zoho Payroll, and Zoho Books into your business processes with tailored consulting and ongoing support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="section-label reveal">Why Choose Us</div>
+  <h2 class="services-h2 reveal reveal-delay-1" style="max-width:600px">Benefits at <em>a Glance</em></h2>
+  <div class="benefits-grid">
+    <div class="benefit-item reveal">
+      <div class="benefit-num">01</div>
+      <div class="benefit-line"></div>
+      <h3 class="benefit-title">Deep Industry Knowledge</h3>
+      <p class="benefit-desc">Experienced professionals with in-depth understanding across diverse industries, delivering tailored solutions for your unique requirements.</p>
+    </div>
+    <div class="benefit-item reveal reveal-delay-1">
+      <div class="benefit-num">02</div>
+      <div class="benefit-line"></div>
+      <h3 class="benefit-title">Customised Approach</h3>
+      <p class="benefit-desc">We invest time understanding your goals and challenges, developing strategies that precisely align with your business objectives.</p>
+    </div>
+    <div class="benefit-item reveal reveal-delay-2">
+      <div class="benefit-num">03</div>
+      <div class="benefit-line"></div>
+      <h3 class="benefit-title">Cutting-Edge Technology</h3>
+      <p class="benefit-desc">Leverage the latest platforms to streamline processes, improve accuracy, and achieve outstanding, measurable results.</p>
+    </div>
+    <div class="benefit-item reveal reveal-delay-3">
+      <div class="benefit-num">04</div>
+      <div class="benefit-line"></div>
+      <h3 class="benefit-title">Robust Compliance & Security</h3>
+      <p class="benefit-desc">Our rigorous compliance framework and data security measures safeguard your business from potential risks and regulatory liabilities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label reveal">Get in Touch</div>
+      <h2 class="contact-h2 reveal reveal-delay-1">Let's Build <em>Together.</em></h2>
+      <p class="contact-body reveal reveal-delay-2">Request a free consultation and discover how NexaHR can transform your HR operations. Our dedicated specialists respond within 24 hours.</p>
+      <div class="contact-info reveal reveal-delay-2">
+        <div class="contact-info-item">
+          <span class="contact-info-label">Enquiry</span>
+          <span class="contact-info-val">contact@santhoshhrservice.com</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Support</span>
+          <span class="contact-info-val">support@santhoshhrservice.com</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Offices</span>
+          <span class="contact-info-val">Chennai · Delhi · Mumbai · Bengaluru · Hyderabad</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Global</span>
+          <span class="contact-info-val">UAE · Australia · United Kingdom</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="form">
+        <div class="form-row">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label>Mobile Number *</label>
+            <input type="tel" placeholder="+91 00000 00000">
+          </div>
+        </div>
+        <div class="field">
+          <label>Organisation *</label>
+          <input type="text" placeholder="Your company name">
+        </div>
+        <div class="field">
+          <label>Business Email *</label>
+          <input type="email" placeholder="you@company.com">
+        </div>
+        <div class="field">
+          <label>Service Interest</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>Payroll Outsourcing</option>
+            <option>Statutory Compliance</option>
+            <option>Global Talent Acquisition</option>
+            <option>PEO / EOR</option>
+            <option>Bookkeeping & Accounts</option>
+            <option>Tax Filing</option>
+            <option>Audit Support</option>
+            <option>HRMS Implementation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tell us about your requirement</label>
+          <textarea placeholder="Describe your HR challenges and goals..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">Submit Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">SANTHOSH <span>& HR</span></div>
+      <p class="footer-tagline">Premier HR & financial solutions tailored for businesses that demand excellence and growth.</p>
+      <div class="footer-socials">
+        <a class="footer-social" href="#">in</a>
+        <a class="footer-social" href="#">ig</a>
+        <a class="footer-social" href="#">fb</a>
+        <a class="footer-social" href="#">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Human Resource</h4>
+      <ul>
+        <li><a href="#">Labour Codes 2025</a></li>
+        <li><a href="#">Payroll Outsourcing</a></li>
+        <li><a href="#">Global Payroll</a></li>
+        <li><a href="#">Talent Acquisition</a></li>
+        <li><a href="#">Global PEO/EOR</a></li>
+        <li><a href="#">Statutory Compliance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bookkeeping</h4>
+      <ul>
+        <li><a href="#">Accounts Outsourcing</a></li>
+        <li><a href="#">Registration Services</a></li>
+        <li><a href="#">Tax Filing</a></li>
+        <li><a href="#">Audit Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Santhosh & HR Service. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+setInterval(() => {
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+}, 16);
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// Progress bars
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.progress-fill').forEach(bar => {
+        const t = +bar.dataset.target;
+        bar.style.width = t + '%';
+      });
+      e.target.querySelectorAll('.pct-val').forEach(span => {
+        const t = +span.dataset.pct;
+        let c = 0;
+        const step = () => { c = Math.min(c + 2, t); span.textContent = c + '%'; if(c < t) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      });
+      barIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.about-body ~ div').forEach(el => barIO.observe(el));
+// Also observe parent
+document.querySelectorAll('.progress-bar-wrap').forEach(el => {
+  const parent = el.closest('.reveal');
+  if(parent) barIO.observe(parent);
+});
+// Simpler: trigger when about section visible
+const aboutIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      document.querySelectorAll('.progress-fill').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.target + '%'; }, 400);
+      });
+      document.querySelectorAll('.pct-val').forEach(span => {
+        const t = +span.dataset.pct; let c = 0;
+        setTimeout(() => {
+          const step = () => { c = Math.min(c + 2, t); span.textContent = c + '%'; if(c < t) requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        }, 400);
+      });
+      aboutIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const aboutSection = document.getElementById('about');
+if(aboutSection) aboutIO.observe(aboutSection);
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Form submit
+function handleSubmit(btn) {
+  btn.textContent = 'Thank you! We\'ll be in touch shortly.';
+  btn.style.background = '#2A6B2A';
+  btn.style.color = '#fff';
+  btn.style.letterSpacing = '1px';
+  setTimeout(() => {
+    btn.textContent = 'Submit Request →';
+    btn.style.background = ''; btn.style.color = ''; btn.style.letterSpacing = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
